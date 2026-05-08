@@ -17,7 +17,7 @@
     "jsx": "react-jsx",
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noPropertyAccessFromIndexSignature": true,
+    "noPropertyAccessFromIndexSignature": false,
     "verbatimModuleSyntax": true,
     "types": ["vite/client"]
   },

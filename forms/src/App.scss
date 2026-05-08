@@ -1,3 +1,21 @@
 @use '@/styles/vars' as vars;
 @use '@/styles/mixins' as mx;
 @use '@/styles/reset';
+
+.app {
+  background-color: vars.$bg-color;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: vars.$main-padding;
+  height: vars.$main-heihgt;
+  box-sizing: border-box;
+}
+
+@media (width < 900px) {
+  .app {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+  }
+}

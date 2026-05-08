@@ -1,5 +1,5 @@
 import './App.scss';
-import '@fontsource/inter/variable.css';
+import '@fontsource/inter/400.css';
 import ControlledForm from './components/RegisterForm/ControlledForm';
 import UncontrolledForm from './components/RegisterForm/UncontrolledForm';
 

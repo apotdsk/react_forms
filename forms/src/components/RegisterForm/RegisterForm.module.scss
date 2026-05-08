@@ -1,0 +1,143 @@
+@use '@/styles/vars' as vars;
+@use '@/styles/mixins' as mx;
+
+label,
+h2,
+input,
+button,
+span {
+  font-family: vars.$font-primary;
+}
+
+.form_section {
+  display: flex;
+  flex-direction: column;
+  width: 35%;
+}
+
+.form_section_title {
+  color: vars.$header-txt;
+  font-weight: 700;
+}
+
+.form_card {
+  background-color: #2a2a2a;
+  border-radius: 12px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form_field_label {
+  color: vars.$header-txt;
+  font-size: vars.$font-med;
+  font-weight: 600;
+}
+
+.form_field_wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form_field_input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid vars.$border-color;
+  color: vars.$header-txt;
+  font-family: vars.$font-primary;
+  font-size: vars.$font-big;
+  padding: 0.5rem 2rem 0.5rem 0;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form_field_input:focus {
+  border-bottom-color: vars.$header-txt;
+  color: vars.$header-txt;
+}
+
+.form_field_input:focus::placeholder {
+  color: vars.$header-txt;
+}
+
+.form_field_input_error {
+  border-bottom-color: vars.$error-color;
+}
+
+.form_field_eye {
+  position: absolute;
+  right: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.form_field_error {
+  color: vars.$error-color;
+  font-size: vars.$font-small;
+  font-weight: 500;
+}
+
+.form_checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.form_checkbox_label {
+  color: vars.$header-txt;
+  font-size: vars.$font-med;
+}
+
+.form_submit {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: vars.$register-bg;
+  color: vars.$header-txt;
+  font-family: vars.$font-primary;
+  font-size: vars.$font-big;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    transform 0.1s ease;
+}
+
+.form_submit:hover {
+  filter: brightness(1.1);
+}
+
+.form_submit:active {
+  transform: scale(0.99);
+}
+
+.form_submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.form_required_note {
+  color: vars.$required-note;
+  font-size: vars.$font-small;
+}
+
+@media (width < 900px) {
+  .form_section {
+    width: 80%;
+  }
+}

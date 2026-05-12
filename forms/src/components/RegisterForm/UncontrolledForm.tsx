@@ -2,14 +2,7 @@ import styles from './RegisterForm.module.scss';
 import { useRef, useState } from 'react';
 import EyeIcon from '../EyeIcon/EyeIcon';
 import CheckboxIcon from '../Checkbox/Checkbox';
-
-type FormErrors = {
-  username?: string;
-  email?: string;
-  password?: string;
-  confirm?: string;
-  terms?: string;
-};
+import { validateRegisterForm, type FormErrors } from './formValidate';
 
 export default function UncontrolledForm() {
   const usernameRef = useRef<HTMLInputElement>(null);
@@ -17,49 +10,43 @@ export default function UncontrolledForm() {
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLInputElement>(null);
   const checkboxRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [checked, setChecked] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const validate = (): FormErrors => {
-    const errs: FormErrors = {};
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-    if (!usernameRef.current?.value.trim()) {
-      errs.username = 'Username is required.';
-    }
-    if (!emailRef.current?.value.trim()) {
-      errs.email = 'Email is required.';
-    } else if (!/\S+@\S+\.\S+/.test(emailRef.current.value)) {
-      errs.email = 'Invalid email.';
-    }
-    if (!passwordRef.current?.value) {
-      errs.password = 'Password is required.';
-    }
-    if (confirmRef.current?.value !== passwordRef.current?.value) {
-      errs.confirm = 'Passwords do not match.';
-    }
-    if (!checkboxRef.current?.checked) {
-      errs.terms = 'You must agree to the terms.';
-    }
+    const values = {
+      username: usernameRef.current?.value ?? '',
+      email: emailRef.current?.value ?? '',
+      password: passwordRef.current?.value ?? '',
+      confirm: confirmRef.current?.value ?? '',
+      terms: checkboxRef.current?.checked ?? false,
+    };
 
-    return errs;
-  };
-
-  const handleSubmit = () => {
-    const errs = validate();
+    const errs = validateRegisterForm(values);
     setErrors(errs);
-    if (Object.keys(errs).length === 0) {
-      alert('Uncontrolled form submitted!');
+
+    if (Object.keys(errs).length > 0) {
+      return;
     }
-    console.log(checkboxRef.current?.checked);
+
+    alert('Registration successful!');
+
+    formRef.current?.reset();
+
+    setChecked(false);
+    setErrors({});
   };
 
   return (
     <div className={styles.form_section}>
       <h2 className={styles.form_section_title}>Uncontrolled Components</h2>
-      <form className={styles.form_card} onSubmit={handleSubmit}>
+      <form className={styles.form_card} onSubmit={handleSubmit} ref={formRef}>
         <div className={styles.form_field}>
           <label className={styles.form_field_label} htmlFor="name">
             Username*
